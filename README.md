@@ -44,7 +44,7 @@ Missing Vowels is a fun word puzzle game where players restore the missing vowel
 
 OpenAI creates new themed puzzles with a word, category, difficulty, definition, example sentence, and optional hint. Pydantic checks every puzzle before it enters the game. Python handles vowel removal, answer checking, scores, streaks, hints, and lives. If the AI is unavailable or returns invalid content, the game automatically uses its built-in word collection.
 
-## Optional OpenAI generation
+## Optional OpenAI Generation
 
 Copy `.env.example` to `.env` and add your API key:
 
