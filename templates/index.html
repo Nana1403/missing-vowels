@@ -1,0 +1,210 @@
+{# ============================================
+  TEMPLATE: Homepage / Game Setup
+  ============================================ #}
+
+{% extends "base.html" %}
+
+{% block content %}
+
+
+{# ============================================
+  HERO SECTION
+  ============================================ #}
+
+<section class="hero wrap">
+ 
+ {# ---- Hero Copy (Left Column) ---- #}
+ <div class="hero-copy">
+   
+   {# Eyebrow #}
+   <span class="eyebrow">✦ Ready, set, spell!</span>
+   
+   {# Main Title #}
+   <h1>
+     Can you find the<br>
+     <em>missing vowels?</em>
+   </h1>
+   
+   {# Description #}
+   <p>
+     Fill in the blanks, grow your streak, and discover delightful 
+     new words along the way.
+   </p>
+   
+   {# --- Demo Word --- #}
+   <div class="demo-word" aria-label="C blank m p blank t blank r becomes computer">
+     <span>c</span>
+     <i></i>        {# missing vowel #}
+     <span>m</span>
+     <span>p</span>
+     <i></i>        {# missing vowel #}
+     <span>t</span>
+     <i></i>        {# missing vowel #}
+     <span>r</span>
+     <b>→ computer!</b>
+   </div>
+   
+ </div>
+ 
+ 
+ {# ---- Setup Card (Right Column) ---- #}
+ <form class="setup-card" method="post" action="{{ url_for('start') }}">
+   
+   {# --- Sticker --- #}
+   <div class="card-sticker">✎</div>
+   
+   {# --- Title --- #}
+   <h2>Start a new game</h2>
+   
+   {# --- Nickname --- #}
+   <label>
+     Your nickname
+     <input 
+       name="player" 
+       maxlength="24" 
+       value="Word Wizard" 
+       autocomplete="nickname"
+     >
+   </label>
+   
+   {# --- Mode Selection --- #}
+   <fieldset>
+     <legend>Choose a mode</legend>
+     
+     <div class="choice-grid modes">
+       
+       {# Classic #}
+       <label>
+         <input type="radio" name="mode" value="classic" checked>
+         <span>
+           <b>◎ Classic</b>
+           <small>10 puzzles</small>
+         </span>
+       </label>
+       
+       {# Time Attack #}
+       <label>
+         <input type="radio" name="mode" value="time_attack">
+         <span>
+           <b>⚡ Time Attack</b>
+           <small>60 seconds</small>
+         </span>
+       </label>
+       
+       {# Survival #}
+       <label>
+         <input type="radio" name="mode" value="survival">
+         <span>
+           <b>♥ Survival</b>
+           <small>3 lives</small>
+         </span>
+       </label>
+       
+       {# Daily #}
+       <label>
+         <input type="radio" name="mode" value="daily">
+         <span>
+           <b>☀ Daily</b>
+           <small>Same set today</small>
+         </span>
+       </label>
+       
+     </div>
+   </fieldset>
+   
+   {# --- Difficulty Selection --- #}
+   <fieldset>
+     <legend>Difficulty</legend>
+     
+     <div class="choice-grid three">
+       {% for level, note in [('easy', '45 sec'), ('medium', '30 sec'), ('hard', '20 sec')] %}
+         <label>
+           <input 
+             type="radio" 
+             name="difficulty" 
+             value="{{ level }}" 
+             {% if level == 'easy' %}checked{% endif %}
+           >
+           <span>
+             <b>{{ level|title }}</b>
+             <small>{{ note }}</small>
+           </span>
+         </label>
+       {% endfor %}
+     </div>
+     
+   </fieldset>
+   
+   {# --- Category Selection --- #}
+   <label>
+     Word category
+     <select name="category">
+       <option value="all">Surprise me!</option>
+       {% for category in categories %}
+         <option value="{{ category }}">{{ category|title }}</option>
+       {% endfor %}
+     </select>
+   </label>
+
+   {# --- Optional OpenAI generation --- #}
+   <div class="ai-options {% if not ai_available %}is-offline{% endif %}">
+     <label class="ai-toggle">
+       <input type="checkbox" name="use_ai" {% if ai_available %}checked{% else %}disabled{% endif %}>
+       <span class="toggle-track" aria-hidden="true"></span>
+       <span>
+         <b>Fresh puzzles with OpenAI</b>
+         <small>{% if ai_available %}Generate a new themed set{% else %}Add OPENAI_API_KEY to enable{% endif %}</small>
+       </span>
+     </label>
+     <label class="theme-field">
+       Custom theme <small>(optional)</small>
+       <input name="ai_theme" maxlength="50" placeholder="e.g. oceans, astronomy, jazz">
+     </label>
+   </div>
+   
+   {# --- Play Button --- #}
+   <button class="primary wide" type="submit">
+     Play now <span>→</span>
+   </button>
+   
+ </form>
+ 
+</section>
+
+
+{# ============================================
+  LEADERBOARD SECTION
+  ============================================ #}
+
+<section class="leaderboard wrap">
+ 
+ {# --- Header --- #}
+ <div>
+   <span class="eyebrow">Hall of vowels</span>
+   <h2>Top word wizards</h2>
+ </div>
+ 
+ {# --- Leaderboard List --- #}
+ <ol>
+   
+   {% for row in leaderboard %}
+     
+     <li>
+       <span>{{ loop.index }}</span>
+       <b>{{ row.player }}</b>
+       <small>{{ row.mode|replace('_', ' ')|title }}</small>
+       <strong>{{ row.score }}</strong>
+     </li>
+     
+   {% else %}
+     
+     {# Empty state #}
+     <li class="empty">Play the first game and claim the top spot!</li>
+     
+   {% endfor %}
+   
+ </ol>
+ 
+</section>
+
+{% endblock %}

@@ -1,0 +1,79 @@
+{# ============================================
+  BASE TEMPLATE: Missing Vowels
+  ============================================ #}
+
+<!doctype html>
+<html lang="en">
+
+<head>
+ {# --- Meta & Title --- #}
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#6c4bd9">
+ <title>{% block title %}Missing Vowels{% endblock %}</title>
+ 
+ {# --- Fonts --- #}
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+ 
+ {# --- Styles --- #}
+ <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+
+{# ============================================
+  BODY
+  ============================================ #}
+
+<body>
+ 
+ {# --- Background Shapes --- #}
+ <div class="background-shape shape-one"></div>
+ <div class="background-shape shape-two"></div>
+ 
+ 
+ {# ============================================
+    SITE HEADER
+    ============================================ #}
+ 
+ <header class="site-header">
+   
+   {# --- Brand --- #}
+   <a class="brand" href="{{ url_for('index') }}" aria-label="Missing Vowels home">
+     <span class="brand-mark">A_E</span>
+     <span>Missing Vowels</span>
+   </a>
+   
+   {# --- Header Tag --- #}
+   <span class="header-tag">A tiny workout for your word brain</span>
+   
+ </header>
+ 
+ 
+ {# ============================================
+    MAIN CONTENT (Child templates go here)
+    ============================================ #}
+ 
+ <main>
+   {% block content %}{% endblock %}
+ </main>
+ 
+ 
+ {# ============================================
+    FOOTER
+    ============================================ #}
+ 
+ <footer>
+   Made for curious word lovers <span aria-hidden="true">✦</span>
+ </footer>
+ 
+ 
+ {# ============================================
+    SCRIPTS
+    ============================================ #}
+ 
+ <script src="{{ url_for('static', filename='js/game.js') }}" defer></script>
+
+</body>
+</html>

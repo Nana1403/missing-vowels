@@ -1,0 +1,92 @@
+{# ============================================
+  TEMPLATE: Game Results / Finish Page
+  ============================================ #}
+
+{% extends "base.html" %}
+
+{% block title %}Your results · Missing Vowels{% endblock %}
+
+
+{# ============================================
+  MAIN CONTENT
+  ============================================ #}
+
+{% block content %}
+
+<section class="finish wrap">
+ 
+ {# ============================================
+    CONFETTI / CELEBRATION
+    ============================================ #}
+ 
+ <div class="confetti">
+   ✦ <span>●</span> ★ <span>◆</span> ✦
+ </div>
+ 
+ 
+ {# ============================================
+    HEADER
+    ============================================ #}
+ 
+ <span class="eyebrow">Round complete</span>
+ <h1>Vowel victory!</h1>
+ 
+ 
+ {# ============================================
+    MESSAGE
+    ============================================ #}
+ 
+ <p>
+   Nicely played, {{ game.player }}. Your word brain just got a little stronger.
+ </p>
+ 
+ 
+ {# ============================================
+    FINAL SCORE (Circle Display)
+    ============================================ #}
+ 
+ <div class="final-score">
+   <small>Final score</small>
+   <strong>{{ game.score }}</strong>
+   <span>points</span>
+ </div>
+ 
+ 
+ {# ============================================
+    STATISTICS GRID
+    ============================================ #}
+ 
+ <div class="finish-stats">
+   
+   {# Puzzles Played #}
+   <div>
+     <strong>{{ game.index if game.index < game.puzzles|length else game.puzzles|length }}</strong>
+     <span>Puzzles played</span>
+   </div>
+   
+   {# Best Streak #}
+   <div>
+     <strong>{{ game.best_streak }}</strong>
+     <span>Best streak</span>
+   </div>
+   
+   {# Difficulty #}
+   <div>
+     <strong>{{ game.difficulty|title }}</strong>
+     <span>Difficulty</span>
+   </div>
+   
+ </div>
+ 
+ 
+ {# ============================================
+    PLAY AGAIN BUTTON
+    ============================================ #}
+ 
+ <form method="post" action="{{ url_for('reset') }}">
+   <button class="primary" type="submit">Play again ↻</button>
+ </form>
+ 
+</section>
+
+{% endblock %}

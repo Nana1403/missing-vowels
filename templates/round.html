@@ -1,0 +1,83 @@
+{# ============================================
+  TEMPLATE: Word Revealed (Round Result)
+  ============================================ #}
+
+{% extends "base.html" %}
+
+{% block title %}Word revealed · Missing Vowels{% endblock %}
+
+
+{# ============================================
+  MAIN CONTENT
+  ============================================ #}
+
+{% block content %}
+
+<section class="result-shell wrap">
+ 
+ {# ============================================
+    REVEAL CARD (Main Content)
+    ============================================ #}
+ 
+ <article class="reveal-card {{ feedback.kind }}">
+   
+   {# --- Result Icon --- #}
+   <div class="result-icon">
+     {% if result.correct %}✓{% else %}✦{% endif %}
+   </div>
+   
+   {# --- Eyebrow --- #}
+   <span class="eyebrow">
+     {% if result.correct %}Beautifully solved{% else %}Word revealed{% endif %}
+   </span>
+   
+   {# --- Answer --- #}
+   <h1>{{ result.answer|title }}</h1>
+   
+   {# --- Feedback Message --- #}
+   <p class="feedback-message">{{ feedback.message }}</p>
+   
+   {# --- Bonuses (if any) --- #}
+   {% if feedback.bonuses %}
+     <div class="bonuses">
+       {% for bonus in feedback.bonuses %}
+         <span>{{ bonus }}</span>
+       {% endfor %}
+     </div>
+   {% endif %}
+   
+   {# --- Word Notes (Definition + Example) --- #}
+   <div class="word-notes">
+     <p>
+       <b>What it means</b>
+       {{ result.definition }}
+     </p>
+     <p>
+       <b>In a sentence</b>
+       <em>“{{ result.example }}”</em>
+     </p>
+   </div>
+   
+   {# --- Next Puzzle Button --- #}
+   <form method="post" action="{{ url_for('next_round') }}">
+     <button class="primary wide" type="submit">
+       Next puzzle <span>→</span>
+     </button>
+   </form>
+   
+ </article>
+ 
+ 
+ {# ============================================
+    MINI SCORE (Sidebar)
+    ============================================ #}
+ 
+ <aside class="mini-score">
+   <span>Current score</span>
+   <strong>{{ game.score }}</strong>
+   <small>Best streak: {{ game.best_streak }} 🔥</small>
+ </aside>
+ 
+</section>
+
+{% endblock %}
