@@ -1,12 +1,10 @@
 ## 🔤 Missing Vowels
 
-Missing Vowels is a fun word puzzle game where players restore the missing vowels in incomplete words.
+Missing Vowels is a fun word puzzle game where players restore the missing vowels in incomplete words.The game starts with familiar words and gradually introduces longer, less common, and category-specific vocabulary. It helps players practice spelling, recognize word patterns, and expand their vocabulary.
 
     For example:
     c_mp_t_r → computer
-
-The game starts with familiar words and gradually introduces longer, less common, and category-specific vocabulary. It helps players practice spelling, recognize word patterns, and expand their vocabulary.
-
+    
 ## Features
 
 - Classic, Time Attack, Survival, and deterministic Daily modes
